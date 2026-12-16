@@ -67,10 +67,17 @@ setInterval(() => {
 }, 75);}
 
 ///Load the header
-fetch("header.html")
+fetch("partials/header.html")
     .then(response => response.text())
     .then(data => {
         document.getElementById("header").innerHTML = data;
+
+        ///Mobile menu: the button only exists once the header is loaded, so set it up here
+        const menuButton = document.getElementById("menu-toggle");
+        menuButton.addEventListener("click", () => {
+            const isOpen = document.getElementById("menu").classList.toggle("open");
+            menuButton.setAttribute("aria-expanded", isOpen);//tells screen readers if the menu is open
+        });
     });
 
 ///Decode Phone Number and Email to protect against scrappers

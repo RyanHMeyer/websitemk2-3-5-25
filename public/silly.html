@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="description" content="Share your thoughts on chocolate milk" />
+	<title>Silly | Ryan Harrison Meyer</title>
+	<link rel="stylesheet" href="css/styles.css" />
+	<script src="js/theme.js"></script>
+</head>
+
+<body>
+	<div id="backofones">
+		00110111101010101101100100001110101011100101011000001001001111001110010010110011000111000100100010001111001001100011011111111101100100001110101011100101011000001001001111001110010010110011000111000100100010001111001001100011111010111010001000101011001111110110101010101010010010010100111010111010101010100101010010101001010010000010010010111111010111011000111011001000101011111011100010101010101011101110010000111001000011111011001110011101100001110101110011100101111001110101000011001111010011100101001001110011010100000111111100111101111011100100001101000001010110111101111010111101110101011101100110100100010000100110111111000111110000010100011110001010001110101100000100011101101100100001110101011100101011000001001001111001110010010110011000111000100100010001111001001100011010011
+	</div>
+	<div id="header"></div>
+	<main>
+		<section id="silly">
+			<h2>thoughts on choccy milk</h2>
+			<form id="silly-form" novalidate>
+				<label for="name">Name</label>
+				<input type="text" id="name" maxlength="50" aria-describedby="name-error">
+				<p class="form-error" id="name-error" role="alert"></p>
+
+				<label for="rating">Rating (1 to 1 bajillion)</label>
+				<input type="number" id="rating" min="1" max="10" aria-describedby="rating-error">
+				<p class="form-error" id="rating-error" role="alert"></p>
+
+				<label for="message">your thoughts (no swears)</label>
+				<textarea id="message" rows="5" maxlength="500" aria-describedby="message-error"></textarea>
+				<p class="form-error" id="message-error" role="alert"></p>
+
+				<button type="submit" id="silly-submit">honk</button>
+				<p class="form-error" id="form-error" role="alert"></p>
+			</form>
+			<a href="thoughts.html">what did the chud say</a>
+		</section>
+	</main>
+	<script src="js/javas.js" defer></script>
+	<script src="js/silly.js" defer></script>
+</body>
+
+</html>

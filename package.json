@@ -1,0 +1,14 @@
+{
+  "name": "ryan-meyer-website",
+  "version": "1.0.0",
+  "description": "Personal portfolio and resume website",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0"
+  }
+}

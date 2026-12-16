@@ -31,7 +31,7 @@ body {
   z-index: -1;
 }
 header {
-  box-sizing: border-box; /*makes width: 100% include the padding, so the header never sticks out past the screen*/
+  box-sizing: border-box; 
   width: 100%;
   left: 0;
   /*margin-right: -4rem;*/
@@ -55,6 +55,9 @@ nav {
 nav > ul > li {
 	display: inline-block;
 	padding: .5vw .5vw 0;
+}
+#menu-toggle {
+	display: none; /*phones only*/
 }
 a {
 	color: #D6BD98;
@@ -111,8 +114,65 @@ section {
 #educat {
 	margin-top: 25vh;
 }
-/* ---------- Dark Mode ---------- */
-/* Lightbulb switch, pinned to the bottom-left corner (fixed, so it stays in the corner while scrolling) */
+#silly, #thoughts {
+	margin-top: 25vh;
+}
+#silly-form {
+	display: grid; 
+	gap: 0.5rem;
+	max-width: 600px;
+	font-size: 1.2rem;
+}
+#silly-form input, #silly-form textarea {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0.6rem;
+	font: inherit;
+	color: #1A3636;
+	background-color: white;
+	border: 3px solid #677D6A;
+}
+#silly-form .invalid {
+	border-color: #E5484D;
+}
+.form-error {
+	margin: 0 0 0.5rem;
+	min-height: 1.3em; 
+	font-size: 1rem;
+	font-weight: bold;
+	color: #FFB3A7;
+}
+#silly-submit {
+	justify-self: start;
+	padding: 0.7rem 1.5rem;
+	font: inherit;
+	font-weight: bold;
+	color: #1A3636;
+	background-color: #D6BD98;
+	border: none;
+	cursor: pointer;
+}
+#silly-submit:hover {
+	background-color: #d9d9d9;
+}
+#stats {
+	font-size: 1.4rem;
+	font-weight: bold;
+}
+#thoughts-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	gap: 1rem;
+	padding: 0;
+	list-style: none;
+}
+#thoughts-list li {
+	padding: 0 1rem 1rem;
+	color: white;
+	background-color: #40534C;
+	overflow-wrap: anywhere; 
+}
+
 #theme-toggle {
 	position: fixed;
 	left: 1rem;
@@ -134,14 +194,13 @@ section {
 	color: #d9d9d9;
 	border-color: #d9d9d9;
 }
-/* Light mode: bulb is lit (filled). Dark mode: bulb is off (outline only) */
+
 #theme-toggle .bulb-glass {
 	fill: currentColor;
 }
 html.dark #theme-toggle .bulb-glass {
 	fill: none;
 }
-/* Dark colors: palette colors, plus #0F1F1F (a deeper shade of #1A3636) for the page background */
 html, #backofones, #filled-with {
 	transition: background-color 0.3s, color 0.3s;
 }
@@ -158,22 +217,17 @@ html.dark #filled-with {
 html.dark section {
 	border: 1px solid #40534C;
 }
-/* Sections that touch (Info and Contact on index.html) look like one box: no line where they meet */
 html.dark section + section {
 	border-top: none;
 }
 html.dark section:has(+ section) {
 	border-bottom: none;
 }
-/* ---------- Phones (screens 600px wide or less) ---------- */
-/* Sizes here use rem (based on the phone's normal text size) instead of vw, so text never shrinks below readable */
 @media only screen and (max-width: 600px) {
-	/* Header: scrolls away with the page instead of covering the top of a small screen,
-	   and stacks the name above the menu */
 	header {
-		position: relative;
+		position: relative; /*try not to mess with this because it is a total pain*/
 		width: auto;
-		margin: -8px -8px 0; /*stretch over the body's 8px margin, edge to edge*/
+		margin: -8px -8px 0; 
 		height: auto;
 		padding: 0.5rem 0.5rem 0.25rem;
 		flex-direction: column;
@@ -196,27 +250,50 @@ html.dark section:has(+ section) {
 		text-align: center;
 	}
 	nav > ul > li {
+		display: block; /*one link per line*/
 		padding: 0;
+	}
+	nav {
+		width: 100%;
+		text-align: center;
+	}
+	#menu-toggle {
+		display: inline-block;
+		margin: 0.4rem 0;
+		padding: 0.6rem 1.2rem;
+		font: inherit;
+		font-weight: bold;
+		color: #D6BD98;
+		background-color: transparent;
+		border: 2px solid #D6BD98;
+		cursor: pointer;
+	}
+	#menu {
+		display: none;
+	}
+	#menu.open {
+		display: block;
+	}
+	#backofones {
+		display: none;
 	}
 	a {
 		font-size: 1rem;
 	}
 	nav a {
-		display: inline-block;
-		padding: 0.6rem 0.5rem; /*bigger area to tap with a finger*/
+		display: block;
+		padding: 0.6rem 0.5rem; /*bigger area*/
 	}
-	/* Less empty space now that the header isn't fixed over the content */
 	#filled-with {
 		font-size: 9vw;
 		margin: 5rem 10vw 6rem 10vw;
 	}
-	#experience, #educat {
+	#experience, #educat, #silly, #thoughts {
 		margin-top: 3rem;
 	}
 	section {
 		padding: 1rem;
 	}
-	/* Photo: centered above the text instead of squeezed beside it */
 	#imageofme {
 		float: none;
 		display: block;
@@ -235,7 +312,6 @@ html.dark section:has(+ section) {
 		line-height: 2;
 		overflow-wrap: anywhere; /*lets the long email address wrap instead of running off the screen*/
 	}
-	/* Room at the bottom so the lightbulb button doesn't cover the last lines */
 	body {
 		padding-bottom: 4rem;
 	}
