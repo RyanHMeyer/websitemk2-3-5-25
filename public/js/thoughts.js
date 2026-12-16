@@ -7,8 +7,7 @@ function addItem(thought) {
   const message = document.createElement("p");
   const date = document.createElement("small");
 
-  //input val
-  title.textContent = `${thought.name}: ${thought.rating}/10`;
+  title.textContent = `${thought.name}: ${thought.rating}/bajillion`;
   message.textContent = thought.message;
   date.textContent = new Date(thought.created_at).toLocaleDateString();
 

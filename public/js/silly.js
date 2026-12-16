@@ -6,9 +6,10 @@ function showError(field, text) {
   document.getElementById(field).classList.toggle("invalid", text !== "");
 }
 
+//input val
 function validate(name, rating, message) {
   const nameError = name === "" ? "Please enter your name" : "";
-  const ratingError = !Number.isInteger(rating) || rating < 1 || rating > 10 ? "Please enter a whole number from 1 to 1 bajillion" : "";
+  const ratingError = !Number.isInteger(rating) || rating < 1 || rating > 74642 ? "Please enter a whole number from 1 to 1 bajillion (a bajillion is 74642)" : "";
   const messageError = message === "" ? "Please share your thoughts on choccy milk" : "";
 
   showError("name", nameError);

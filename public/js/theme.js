@@ -2,7 +2,7 @@
 (function () {
   let saved = null;
   try { saved = localStorage.getItem("theme"); } catch (e) {}
-  const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;//got this code online idk how it works
+  const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;//use the saved theme if there is one, otherwise follow the device's setting
   if (dark) {
     document.documentElement.classList.add("dark");
   }

@@ -21,8 +21,8 @@ function validateThought(name, rating, message) {
   if (!name || name.trim() === "" || name.length > MAX_NAME) {
     errors.name = `Name must be 1 to ${MAX_NAME} characters.`;
   }
-  if (!Number.isInteger(rating) || rating < 1 || rating > 10) {
-    errors.rating = "Rating must be a whole number from 1 to 10.";
+  if (!Number.isInteger(rating) || rating < 1 || rating > 74642) {
+    errors.rating = "Rating must be a whole number from 1 to 74642.";
   }
   if (!message || message.trim() === "" || message.length > MAX_MESSAGE) {
     errors.message = `Thoughts must be 1 to ${MAX_MESSAGE} characters.`;
